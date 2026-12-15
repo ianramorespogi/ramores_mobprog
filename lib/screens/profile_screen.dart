@@ -14,8 +14,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   final String profileName = 'Ian Joshua A. Ramores';
  
-  final String profileImage =
-      'https://picsum.photos/id/64/300/300';
+  final String profileImage = 'assets/images/ian_pfp.jpg';
  
   final String coverImage =
       'https://picsum.photos/id/1018/800/400';
@@ -34,7 +33,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     double? height,
     bool isAvatar = false,
   }) {
-    Widget fallback = Container(
+    final fallback = Container(
       width: width,
       height: height,
       color: Colors.grey.shade300,
@@ -97,6 +96,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // COVER PHOTO AND PROFILE PICTURE
+ 
             Stack(
               clipBehavior: Clip.none,
               children: [
@@ -149,6 +149,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: 60),
  
             // PROFILE INFORMATION
+ 
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: 16,
@@ -217,6 +218,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 16),
  
                   // FOLLOW AND MESSAGE BUTTONS
+ 
                   Wrap(
                     spacing: 10,
                     runSpacing: 8,
@@ -245,6 +247,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const Divider(thickness: 1),
  
             // PROFILE TABS
+ 
             Row(
               children: [
                 buildTab('Posts', 0),
@@ -255,7 +258,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
  
             const Divider(height: 1),
  
-            // DISPLAY SELECTED TAB
+            // SELECTED TAB CONTENT
+ 
             if (selectedTab == 0)
               buildPosts()
             else if (selectedTab == 1)
@@ -268,6 +272,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
  
+  // TAB BUTTON
+ 
   Widget buildTab(String title, int index) {
     final bool isSelected = selectedTab == index;
  
@@ -278,10 +284,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             selectedTab = index;
           });
         },
+ 
         child: Container(
           padding: const EdgeInsets.symmetric(
             vertical: 14,
           ),
+ 
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(
@@ -292,6 +300,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           ),
+ 
           child: Text(
             title,
             textAlign: TextAlign.center,
@@ -309,15 +318,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
  
   // POSTS TAB
+ 
   Widget buildPosts() {
     return Container(
       color: const Color(0xFFF0F2F5),
+ 
       child: Column(
         children: [
           PostCard(
             userName: profileName,
             postContent:
-                'Finally finished our Flutter Lab Activity 3!',
+                'Finally finished our Flutter Lab Activity 4!',
             numOfLikes: 120,
             date: 'December 15',
             profileImageUrl: profileImage,
@@ -326,7 +337,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           PostCard(
             userName: profileName,
             postContent:
-                'Exploring Flutter network images and reusable widgets.',
+                'Exploring Flutter interactive widgets and navigation.',
             numOfLikes: 98,
             date: 'December 14',
             imageUrl:
@@ -358,9 +369,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
  
   // ABOUT TAB
+  // isProfile prevents navigation to DetailScreen.
+ 
   Widget buildAbout() {
     return const Padding(
       padding: EdgeInsets.symmetric(vertical: 10),
+ 
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -380,6 +394,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             post: 'National University',
             description:
                 'Bachelor of Science in Information Technology',
+            isProfile: true,
             icon: Icon(
               Icons.school,
               size: 35,
@@ -391,6 +406,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             name: 'Course',
             post: 'BS Information Technology',
             description: 'Mobile and Web Applications',
+            isProfile: true,
             icon: Icon(
               Icons.computer,
               size: 35,
@@ -402,6 +418,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             name: 'Lives in',
             post: 'Manila, Philippines',
             description: 'Current city',
+            isProfile: true,
             icon: Icon(
               Icons.location_on,
               size: 35,
@@ -414,6 +431,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             post: 'Gaming and Programming',
             description:
                 'Interested in technology and software development',
+            isProfile: true,
             icon: Icon(
               Icons.sports_esports,
               size: 35,
@@ -425,6 +443,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             name: 'Skills',
             post: 'Flutter, Dart, and Java',
             description: 'Mobile application development',
+            isProfile: true,
             icon: Icon(
               Icons.code,
               size: 35,
@@ -436,17 +455,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
  
-  // PHOTOS TAB USING GRIDVIEW
+  // PHOTOS TAB
+ 
   Widget buildPhotos() {
     final List<String> photos = [
+      'assets/images/ian_pfp.jpg',
+      'assets/images/ian.jpg',
+      'assets/images/christmas_post.png',
+      'assets/images/owl.jpg',
       'https://picsum.photos/id/237/400/400',
       'https://picsum.photos/id/1025/400/400',
       'https://picsum.photos/id/1074/400/400',
       'https://picsum.photos/id/1018/400/400',
-      'https://picsum.photos/id/180/400/400',
-      'https://picsum.photos/id/1015/400/400',
-      'https://picsum.photos/id/1036/400/400',
-      'assets/images/owl.jpg',
     ];
  
     return GridView.count(
@@ -456,6 +476,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       crossAxisCount: 2,
       crossAxisSpacing: 8,
       mainAxisSpacing: 8,
+ 
       children: photos.map((photo) {
         return ClipRRect(
           borderRadius: BorderRadius.circular(8),

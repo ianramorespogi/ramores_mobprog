@@ -18,7 +18,7 @@ class NewsFeedScreen extends StatelessWidget {
             numOfLikes: 120,
             date: 'December 15',
             profileImageUrl:
-                'https://picsum.photos/id/64/200/200',
+                'assets/images/ian_pfp.jpg',
           ),
  
           PostCard(

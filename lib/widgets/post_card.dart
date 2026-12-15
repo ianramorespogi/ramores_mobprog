@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
  
+import '../screens/detail_screen.dart';
+ 
 class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
@@ -37,6 +39,8 @@ class _PostCardState extends State<PostCard> {
  
   final List<String> comments = [];
  
+  static const Color primaryColor = Color(0xFF1877F2);
+ 
   @override
   void initState() {
     super.initState();
@@ -49,13 +53,31 @@ class _PostCardState extends State<PostCard> {
     super.dispose();
   }
  
+  void openDetailScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailScreen(
+          userName: widget.userName,
+          postContent: widget.postContent,
+          date: widget.date,
+          numOfLikes: likes,
+          imageUrl:
+              widget.imageUrl ?? widget.postImagePath,
+          profileImageUrl:
+              widget.profileImageUrl ?? widget.avatarPath,
+        ),
+      ),
+    );
+  }
+ 
   Widget buildImage(
     String? path, {
     double? width,
     double? height,
     bool isAvatar = false,
   }) {
-    Widget fallback = Container(
+    final fallback = Container(
       width: width,
       height: height,
       color: Colors.grey.shade200,
@@ -123,203 +145,246 @@ class _PostCardState extends State<PostCard> {
         horizontal: 8,
         vertical: 5,
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                ClipOval(
-                  child: buildImage(
-                    profileImage,
-                    width: 45,
-                    height: 45,
-                    isAvatar: true,
+ 
+      child: InkWell(
+        onTap: openDetailScreen,
+ 
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+ 
+          child: Column(
+            crossAxisAlignment:
+                CrossAxisAlignment.start,
+            children: [
+              // PROFILE INFORMATION
+              Row(
+                children: [
+                  ClipOval(
+                    child: buildImage(
+                      profileImage,
+                      width: 45,
+                      height: 45,
+                      isAvatar: true,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.userName,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
+ 
+                  const SizedBox(width: 10),
+ 
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.userName,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
                         ),
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            widget.date,
-                            style: const TextStyle(
-                              color: Colors.grey,
-                              fontSize: 12,
+ 
+                        Row(
+                          children: [
+                            Text(
+                              widget.date,
+                              style: const TextStyle(
+                                color: Colors.grey,
+                                fontSize: 12,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 5),
-                          const Icon(
-                            Icons.public,
-                            size: 13,
-                            color: Colors.grey,
-                          ),
-                        ],
-                      ),
-                    ],
+ 
+                            const SizedBox(width: 5),
+ 
+                            const Icon(
+                              Icons.public,
+                              size: 13,
+                              color: Colors.grey,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const Icon(Icons.more_horiz),
-              ],
-            ),
  
-            const SizedBox(height: 12),
- 
-            Text(widget.postContent),
- 
-            const SizedBox(height: 10),
- 
-            if (postImage != null &&
-                postImage.trim().isNotEmpty)
-              buildImage(
-                postImage,
-                width: double.infinity,
-                height: 220,
+                  const Icon(Icons.more_horiz),
+                ],
               ),
  
-            const SizedBox(height: 10),
+              const SizedBox(height: 12),
  
-            Row(
-              children: [
-                const Icon(
-                  Icons.thumb_up,
-                  size: 16,
-                  color: Colors.blue,
+              // POST CONTENT
+              Text(widget.postContent),
+ 
+              const SizedBox(height: 10),
+ 
+              // POST IMAGE
+              if (postImage != null &&
+                  postImage.trim().isNotEmpty)
+                buildImage(
+                  postImage,
+                  width: double.infinity,
+                  height: 220,
                 ),
-                const SizedBox(width: 5),
-                Text('$likes'),
-                const Spacer(),
-                Text('${comments.length} comments'),
-              ],
-            ),
  
-            const Divider(),
+              const SizedBox(height: 10),
  
-            Row(
-              mainAxisAlignment:
-                  MainAxisAlignment.spaceAround,
-              children: [
-                TextButton.icon(
-                  onPressed: toggleLike,
-                  icon: Icon(
-                    isLiked
-                        ? Icons.thumb_up
-                        : Icons.thumb_up_outlined,
-                    color: isLiked
-                        ? Colors.blue
-                        : Colors.grey,
+              // LIKES AND COMMENTS COUNT
+              Row(
+                children: [
+                  const Icon(
+                    Icons.thumb_up,
+                    size: 16,
+                    color: primaryColor,
                   ),
-                  label: Text(
-                    'Like',
-                    style: TextStyle(
+ 
+                  const SizedBox(width: 5),
+ 
+                  Text('$likes'),
+ 
+                  const Spacer(),
+ 
+                  Text('${comments.length} comments'),
+                ],
+              ),
+ 
+              const Divider(),
+ 
+              // ACTION BUTTONS
+              Row(
+                mainAxisAlignment:
+                    MainAxisAlignment.spaceAround,
+                children: [
+                  TextButton.icon(
+                    onPressed: toggleLike,
+                    icon: Icon(
+                      isLiked
+                          ? Icons.thumb_up
+                          : Icons.thumb_up_outlined,
                       color: isLiked
-                          ? Colors.blue
+                          ? primaryColor
                           : Colors.grey,
                     ),
-                  ),
-                ),
-                TextButton.icon(
-                  onPressed: () {
-                    FocusScope.of(context).unfocus();
-                  },
-                  icon: const Icon(
-                    Icons.comment_outlined,
-                    color: Colors.grey,
-                  ),
-                  label: const Text(
-                    'Comment',
-                    style: TextStyle(color: Colors.grey),
-                  ),
-                ),
-                TextButton.icon(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context)
-                        .showSnackBar(
-                      const SnackBar(
-                        content: Text('Share selected'),
-                      ),
-                    );
-                  },
-                  icon: const Icon(
-                    Icons.share_outlined,
-                    color: Colors.grey,
-                  ),
-                  label: const Text(
-                    'Share',
-                    style: TextStyle(color: Colors.grey),
-                  ),
-                ),
-              ],
-            ),
- 
-            const Divider(),
- 
-            for (final comment in comments)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const CircleAvatar(
-                  child: Icon(Icons.person),
-                ),
-                title: Text(comment),
-              ),
- 
-            Row(
-              children: [
-                const CircleAvatar(
-                  radius: 16,
-                  child: Icon(Icons.person, size: 18),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: TextField(
-                    controller: commentController,
-                    decoration: InputDecoration(
-                      hintText: 'Write a comment...',
-                      filled: true,
-                      fillColor: Colors.grey.shade100,
-                      border: OutlineInputBorder(
-                        borderRadius:
-                            BorderRadius.circular(30),
-                        borderSide: BorderSide.none,
-                      ),
-                      contentPadding:
-                          const EdgeInsets.symmetric(
-                        horizontal: 15,
-                        vertical: 8,
+                    label: Text(
+                      'Like',
+                      style: TextStyle(
+                        color: isLiked
+                            ? primaryColor
+                            : Colors.grey,
                       ),
                     ),
-                    onSubmitted: (_) => addComment(),
                   ),
-                ),
-                IconButton(
-                  onPressed: addComment,
-                  icon: const Icon(
-                    Icons.send,
-                    color: Colors.blue,
+ 
+                  TextButton.icon(
+                    onPressed: openDetailScreen,
+                    icon: const Icon(
+                      Icons.comment_outlined,
+                      color: Colors.grey,
+                    ),
+                    label: const Text(
+                      'Comment',
+                      style: TextStyle(
+                        color: Colors.grey,
+                      ),
+                    ),
                   ),
+ 
+                  TextButton.icon(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context)
+                          .showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Share selected',
+                          ),
+                        ),
+                      );
+                    },
+                    icon: const Icon(
+                      Icons.share_outlined,
+                      color: Colors.grey,
+                    ),
+                    label: const Text(
+                      'Share',
+                      style: TextStyle(
+                        color: Colors.grey,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+ 
+              const Divider(),
+ 
+              // DISPLAY COMMENTS
+              for (final comment in comments)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const CircleAvatar(
+                    child: Icon(Icons.person),
+                  ),
+                  title: Text(comment),
                 ),
-              ],
-            ),
-          ],
+ 
+              // COMMENT INPUT
+              Row(
+                children: [
+                  ClipOval(
+                    child: buildImage(
+                      'assets/images/ian_pfp.jpg',
+                      width: 35,
+                      height: 35,
+                      isAvatar: true,
+                    ),
+                  ),
+ 
+                  const SizedBox(width: 8),
+ 
+                  Expanded(
+                    child: TextField(
+                      controller: commentController,
+                      decoration: InputDecoration(
+                        hintText: 'Write a comment...',
+                        filled: true,
+                        fillColor: Colors.grey.shade100,
+                        border: OutlineInputBorder(
+                          borderRadius:
+                              BorderRadius.circular(30),
+                          borderSide: BorderSide.none,
+                        ),
+                        contentPadding:
+                            const EdgeInsets.symmetric(
+                          horizontal: 15,
+                          vertical: 8,
+                        ),
+                      ),
+                      onSubmitted: (_) => addComment(),
+                    ),
+                  ),
+ 
+                  IconButton(
+                    onPressed: addComment,
+                    icon: const Icon(
+                      Icons.send,
+                      color: primaryColor,
+                    ),
+                  ),
+                ],
+              ),
+ 
+              if (comments.isNotEmpty)
+                TextButton(
+                  onPressed: openDetailScreen,
+                  child: const Text('View comments'),
+                ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
  
-// Compatibility with Lab Activity 2
+// COMPATIBILITY WITH LAB ACTIVITY 2
 class NewsFeedCard extends PostCard {
   const NewsFeedCard({
     super.key,
