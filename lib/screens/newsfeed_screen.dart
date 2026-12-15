@@ -1,96 +1,118 @@
 import 'package:flutter/material.dart';
-
-import '../widgets/newsfeed_card.dart';
-
+ 
+import '../widgets/post_card.dart';
+ 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
-
+ 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      children: const [
-        // Post without an image
-        NewsFeedCard(
-          userName: 'Ian Joshua Ramores',
-          postContent: 'Yeah good game',
-          numOfLikes: 100,
-          date: 'October 11',
-          profileImagePath: 'assets/images/ian.jpg',
-        ),
-        // Post with an image
-        NewsFeedCard(
-          userName: 'Justine Ty',
-          postContent: 'Tara gta rp',
-          numOfLikes: 340,
-          date: 'December 2',
-          profileImagePath: 'assets/images/Manny-Pacquiao_NYE.jpg',
-          imagePath: 'assets/images/christmas_post.png',
-        ),
-        NewsFeedCard(
-          userName: 'Kim Ty',
-          postContent: 'Looking for study partners.',
-          numOfLikes: 234,
-          date: 'December 12',
-          profileImagePath: 'assets/images/Manny-Pacquiao_NYE.jpg',
-          imagePath: 'assets/images/christmas_post.png',
-        ),
-        NewsFeedCard(
-          userName: 'Kyle Andrei',
-          postContent: 'A sneak peek at our capstone project.',
-          numOfLikes: 245,
-          date: 'December 15',
-          profileImagePath: 'assets/images/Manny-Pacquiao_NYE.jpg',
-          imagePath: 'assets/images/christmas_post.png',
-        ),
-        NewsFeedCard(
-          userName: 'Raleigh Cruz',
-          postContent: 'Good luck for the final practical exam!',
-          numOfLikes: 344,
-          date: 'December 20',
-          profileImagePath: 'assets/images/Manny-Pacquiao_NYE.jpg',
-          imagePath: 'assets/images/christmas_post.png',
-        ),
-        NewsFeedCard(
-          userName: 'Rob Ert',
-          postContent: 'Looking for part-time job opportunities.',
-          numOfLikes: 123,
-          date: 'December 25',
-          profileImagePath: 'assets/images/Manny-Pacquiao_NYE.jpg',
-          imagePath: 'assets/images/christmas_post.png',
-        ),
-        NewsFeedCard(
-          userName: 'Jhon Ray',
-          postContent: 'One more photo album for the year!',
-          numOfLikes: 222,
-          date: 'December 30',
-          profileImagePath: 'assets/images/Manny-Pacquiao_NYE.jpg',
-          imagePath: 'assets/images/christmas_post.png',
-        ),
-        NewsFeedCard(
-          userName: 'Clarence Justin',
-          postContent: 'Kick off for the playoff season!',
-          numOfLikes: 422,
-          date: 'January 2',
-          profileImagePath: 'assets/images/Manny-Pacquiao_NYE.jpg',
-          imagePath: 'assets/images/christmas_post.png',
-        ),
-        NewsFeedCard(
-          userName: 'Kurt Sagmit ',
-          postContent: 'College life is the best life!',
-          numOfLikes: 167,
-          date: 'January 10',
-          profileImagePath: 'assets/images/Manny-Pacquiao_NYE.jpg',
-          imagePath: 'assets/images/christmas_post.png',
-        ),
-        NewsFeedCard(
-          userName: 'Gab Fernandez',
-          postContent: 'Passing the torch to the next generation!',
-          numOfLikes: 301,
-          date: 'January 15',
-          profileImagePath: 'assets/images/Manny-Pacquiao_NYE.jpg',
-          imagePath: 'assets/images/christmas_post.png',
-        ),
-      ],
+    return Container(
+      color: Colors.grey.shade200,
+      child: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        children: const [
+          PostCard(
+            userName: 'Ian Joshua A. Ramores',
+            postContent: 'Good morning, everyone!',
+            numOfLikes: 120,
+            date: 'December 15',
+            profileImageUrl:
+                'https://picsum.photos/id/64/200/200',
+          ),
+ 
+          PostCard(
+            userName: 'Cyrus Robles',
+            postContent: 'Enjoying the beautiful scenery!',
+            numOfLikes: 95,
+            date: 'December 15',
+            imageUrl:
+                'https://picsum.photos/id/1018/600/400',
+            profileImageUrl:
+                'https://picsum.photos/id/65/200/200',
+          ),
+ 
+          PostCard(
+            userName: 'Justine Santos',
+            postContent: 'Another day of learning Flutter.',
+            numOfLikes: 87,
+            date: 'December 14',
+            profileImageUrl:
+                'https://picsum.photos/id/91/200/200',
+          ),
+ 
+          PostCard(
+            userName: 'Franklin Reyes',
+            postContent: 'Look at this adorable dog!',
+            numOfLikes: 150,
+            date: 'December 14',
+            imageUrl:
+                'https://picsum.photos/id/237/600/400',
+          ),
+ 
+          PostCard(
+            userName: 'Mark Acoba',
+            postContent:
+                'Working on our mobile programming activity.',
+            numOfLikes: 75,
+            date: 'December 13',
+          ),
+ 
+          PostCard(
+            userName: 'Joshua Garcia',
+            postContent: 'Testing local asset images.',
+            numOfLikes: 65,
+            date: 'December 13',
+            imageUrl: 'assets/images/owl.jpg',
+            profileImageUrl: 'assets/images/owl.jpg',
+          ),
+ 
+          PostCard(
+            userName: 'John Cruz',
+            postContent: 'Nature is the best therapy.',
+            numOfLikes: 200,
+            date: 'December 12',
+            imageUrl:
+                'https://picsum.photos/id/1015/600/400',
+            profileImageUrl:
+                'https://picsum.photos/id/1005/200/200',
+          ),
+ 
+          PostCard(
+            userName: 'Michael Torres',
+            postContent:
+                'Finally completed our Flutter project!',
+            numOfLikes: 115,
+            date: 'December 12',
+          ),
+ 
+          PostCard(
+            userName: 'Daniel Mendoza',
+            postContent: 'Weekend adventures.',
+            numOfLikes: 90,
+            date: 'December 11',
+            imageUrl:
+                'https://picsum.photos/id/1036/600/400',
+          ),
+ 
+          PostCard(
+            userName: 'Ian Joshua A. Ramores',
+            postContent:
+                'Learning how to build reusable Flutter widgets.',
+            numOfLikes: 180,
+            date: 'December 11',
+            imageUrl:
+                'https://picsum.photos/id/180/600/400',
+            profileImageUrl:
+                'https://picsum.photos/id/64/200/200',
+          ),
+        ],
+      ),
     );
   }
+}
+ 
+// Compatibility with the previous class name.
+class NewsfeedScreen extends NewsFeedScreen {
+  const NewsfeedScreen({super.key});
 }

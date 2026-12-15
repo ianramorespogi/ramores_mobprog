@@ -1,37 +1,46 @@
 import 'package:flutter/material.dart';
-
-class CustomFont extends StatelessWidget {
-  const CustomFont(
-      {super.key,
-      required this.text,
-      required this.fontSize,
-      required this.color,
-      this.fontFamily = 'Frutiger',
-      this.fontWeight = FontWeight.normal,
-      this.textAlign = TextAlign.left,
-      this.letterSpacing = 0,
-      this.fontStyle = FontStyle.normal
-      });
-
+ 
+class CustomText extends StatelessWidget {
   final String text;
-  final double fontSize, letterSpacing;
+  final double fontSize;
   final Color color;
   final FontWeight fontWeight;
-  final TextAlign textAlign;
-  final String fontFamily;
-  final FontStyle fontStyle;
+  final TextAlign? textAlign;
+  final String? fontFamily;
+ 
+  const CustomText({
+    super.key,
+    required this.text,
+    this.fontSize = 14,
+    this.color = Colors.black,
+    this.fontWeight = FontWeight.normal,
+    this.textAlign,
+    this.fontFamily,
+  });
+ 
   @override
   Widget build(BuildContext context) {
     return Text(
       text,
       textAlign: textAlign,
       style: TextStyle(
-          fontFamily: fontFamily,
-          fontSize: fontSize,
-          color: color,
-          fontWeight: fontWeight,
-          fontStyle: fontStyle,
-          letterSpacing: letterSpacing),
+        fontSize: fontSize,
+        color: color,
+        fontWeight: fontWeight,
+        fontFamily: fontFamily,
+      ),
     );
   }
+}
+ 
+class CustomFont extends CustomText {
+  const CustomFont({
+    super.key,
+    required super.text,
+    super.fontSize,
+    super.color,
+    super.fontWeight,
+    super.textAlign,
+    super.fontFamily,
+  });
 }

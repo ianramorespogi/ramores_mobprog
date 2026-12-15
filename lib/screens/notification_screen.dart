@@ -1,86 +1,174 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
-
-import '../widgets/notification.dart' as notif;
-
-class NotificationScreen extends StatefulWidget {
+ 
+import '../widgets/custom_info.dart';
+ 
+class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
-
-  @override
-  State<NotificationScreen> createState() => _NotificationScreenState();
-}
-
-class _NotificationScreenState extends State<NotificationScreen> {
-  static const _posts = [
-    _NotificationPost('Ian Joshua Ramores', 'Yeah gg', 'March 18'),
-    _NotificationPost('Kim Ty', 'Tara gta rp', 'April 21'),
-    _NotificationPost('Hanna Ella', 'Looking for part-time job', 'April 23'),
-    _NotificationPost('Matty', 'Tara roadtrip.', 'June 21'),
-    _NotificationPost('Mico', 'Looking for study partners.', 'July 29'),
-    _NotificationPost('Jian', 'Photos from school events.', 'August 15'),
-    _NotificationPost(
-      'Rafael',
-      'Thanks for helping me with my project.',
-      'August 20',
-    ),
-    _NotificationPost('Kyle', 'A sneak peek at our project.', 'September 10'),
-    _NotificationPost(
-      'Raleigh',
-      'Good luck on the final exam!',
-      'September 15',
-    ),
-    _NotificationPost('Angelo', 'One more photo for the album.', 'October 5'),
-    _NotificationPost('Sofia', 'Just shared a new update.', 'October 8'),
-    _NotificationPost(
-      'Liam',
-      'Want to study together this weekend?',
-      'October 12',
-    ),
-    _NotificationPost('Ava', 'Thanks for the kind words!', 'October 16'),
-    _NotificationPost('Noah', 'Anyone up for a game later?', 'October 20'),
-    _NotificationPost('Mia', 'Here are the notes from class.', 'October 24'),
-    _NotificationPost('Ethan', 'That was a great day out.', 'October 28'),
-    _NotificationPost(
-      'Isabella',
-      'Happy birthday! Hope you have fun.',
-      'November 2',
-    ),
-    _NotificationPost('Lucas', 'Check out this new playlist.', 'November 6'),
-    _NotificationPost('Amara', 'See you at the event tomorrow.', 'November 10'),
-    _NotificationPost(
-      'Gabriel',
-      'I sent you the project details.',
-      'November 14',
-    ),
-  ];
-
-  late final List<_NotificationPost> _notifications =
-      List<_NotificationPost>.of(_posts)..shuffle(Random());
-
+ 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      itemCount: _notifications.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 4),
-      itemBuilder: (context, index) {
-        final post = _notifications[index];
-
-        return notif.Notification(
-          name: post.name,
-          post: post.content,
-          description: 'Posted on ${post.date}',
-        );
-      },
+    return Container(
+      color: Colors.white,
+      child: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        children: const [
+          CustomInformation(
+            name: 'Cyrus Robles',
+            post: 'Liked your post.',
+            description: '5 minutes ago',
+            imageUrl:
+                'https://picsum.photos/id/64/200/200',
+          ),
+ 
+          CustomInformation(
+            name: 'Justine Santos',
+            post: 'Commented on your photo.',
+            description: '10 minutes ago',
+            imageUrl:
+                'https://picsum.photos/id/65/200/200',
+          ),
+ 
+          CustomInformation(
+            name: 'Mark Acoba',
+            post: 'Started following you.',
+            description: '15 minutes ago',
+            icon: Icon(
+              Icons.person_add,
+              color: Colors.blue,
+              size: 35,
+            ),
+          ),
+ 
+          CustomInformation(
+            name: 'Franklin Reyes',
+            post: 'Shared your post.',
+            description: '20 minutes ago',
+            imageUrl:
+                'https://picsum.photos/id/91/200/200',
+          ),
+ 
+          CustomInformation(
+            name: 'John Cruz',
+            post: 'Sent you a friend request.',
+            description: '30 minutes ago',
+          ),
+ 
+          CustomInformation(
+            name: 'Michael Torres',
+            post: 'Reacted to your photo.',
+            description: '45 minutes ago',
+            imageUrl: 'assets/images/owl.jpg',
+          ),
+ 
+          CustomInformation(
+            name: 'Daniel Mendoza',
+            post: 'Mentioned you in a comment.',
+            description: '1 hour ago',
+          ),
+ 
+          CustomInformation(
+            name: 'Joshua Garcia',
+            post: 'Liked your profile picture.',
+            description: '2 hours ago',
+            imageUrl:
+                'https://picsum.photos/id/1005/200/200',
+          ),
+ 
+          CustomInformation(
+            name: 'National University',
+            post: 'Posted a new announcement.',
+            description: '3 hours ago',
+            icon: Icon(
+              Icons.school,
+              size: 35,
+              color: Colors.blue,
+            ),
+          ),
+ 
+          CustomInformation(
+            name: 'Patrick Reyes',
+            post: 'Sent you a message.',
+            description: '4 hours ago',
+            icon: Icon(
+              Icons.message,
+              color: Colors.blue,
+              size: 35,
+            ),
+          ),
+ 
+          CustomInformation(
+            name: 'James Flores',
+            post: 'Liked your comment.',
+            description: '5 hours ago',
+          ),
+ 
+          CustomInformation(
+            name: 'Christian Ramos',
+            post: 'Accepted your friend request.',
+            description: '6 hours ago',
+          ),
+ 
+          CustomInformation(
+            name: 'Andrea Santos',
+            post: 'Commented on your post.',
+            description: '7 hours ago',
+            imageUrl:
+                'https://picsum.photos/id/1027/200/200',
+          ),
+ 
+          CustomInformation(
+            name: 'Angela Cruz',
+            post: 'Started following you.',
+            description: '8 hours ago',
+          ),
+ 
+          CustomInformation(
+            name: 'Nicole Garcia',
+            post: 'Reacted to your photo.',
+            description: '9 hours ago',
+          ),
+ 
+          CustomInformation(
+            name: 'Robert Mendoza',
+            post: 'Tagged you in a post.',
+            description: '10 hours ago',
+          ),
+ 
+          CustomInformation(
+            name: 'Mobile Programming',
+            post: 'A new laboratory activity is available.',
+            description: 'Yesterday',
+            icon: Icon(
+              Icons.code,
+              size: 35,
+              color: Colors.blue,
+            ),
+          ),
+ 
+          CustomInformation(
+            name: 'Kevin Reyes',
+            post: 'Shared your photo.',
+            description: 'Yesterday',
+          ),
+ 
+          CustomInformation(
+            name: 'David Flores',
+            post: 'Liked your post.',
+            description: 'Yesterday',
+          ),
+ 
+          CustomInformation(
+            name: 'Tambayan',
+            post: 'Welcome to your updated profile!',
+            description: 'Yesterday',
+            icon: Icon(
+              Icons.notifications,
+              color: Colors.blue,
+              size: 35,
+            ),
+          ),
+        ],
+      ),
     );
   }
-}
-
-class _NotificationPost {
-  const _NotificationPost(this.name, this.content, this.date);
-
-  final String name;
-  final String content;
-  final String date;
 }

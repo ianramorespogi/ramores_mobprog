@@ -12,3 +12,6 @@ across Home, Notifications, and Profile screens, populated with 10 feed posts an
 entries. I implemented interactive Like toggling and a comment input field backed by Flutter state 
 management, reinforcing my understanding of widget composition, multi-screen navigation, and 
 responsive UI updates.
+
+
+Lab Activity 3: I developed a Facebook-style profile screen for Tambayan using reusable widgets such as PostCard, CustomInformation, and CustomButton. I customized the profile name, followers, and following count, and added Posts, About, and Photos tabs using layout widgets and GridView. I also implemented support for local and network images with fallback icons. The main challenges I encountered were undefined widget classes, incorrect imports, and inconsistent file names. I resolved these by updating the class names, correcting the imports, and reusing existing widgets across different screens. This activity improved my understanding of widget reusability, layout management, and code organization.
